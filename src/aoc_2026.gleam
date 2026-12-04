@@ -1,0 +1,36 @@
+import days/d1
+import days/d2
+import days/d3
+import days/d4
+import gleam/int
+import gleam/io
+import utils
+
+pub fn main() -> Nil {
+  io.println("Hello from aoc_2026!")
+  day4()
+}
+
+pub fn day1() -> Nil {
+  let input = utils.read_day(1)
+  io.println("Day 1 Part 1 : " <> { d1.part1(input) |> int.to_string })
+  io.println("Day 1 Part 2 : " <> { d1.part2(input) |> int.to_string })
+}
+
+pub fn day2() -> Nil {
+  let input = utils.read_day(2)
+  io.println("Day 2 Part 1 : " <> { d2.part1(input) |> int.to_string })
+  io.println("Day 2 Part 2 : " <> { d2.part2(input) |> int.to_string })
+}
+
+pub fn day3() -> Nil {
+  let input = utils.read_day(3)
+  io.println("Day 3 Part 1 : " <> { d3.part1(input) |> int.to_string })
+  io.println("Day 3 Part 2 : " <> { d3.part2(input) |> int.to_string })
+}
+
+pub fn day4() -> Nil {
+  let input = utils.read_day(4)
+  io.println("Day 4 Part 1 : " <> { d4.part1(input) |> int.to_string })
+  io.println("Day 4 Part 2 : " <> { d4.part2(input) |> int.to_string })
+}
