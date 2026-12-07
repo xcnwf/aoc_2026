@@ -44,7 +44,6 @@ fn parse_input(input: String) -> List(Command) {
   |> string.split(" ")
   |> list.map(parse_command)
   |> result.all()
-  |> echo
   |> result.lazy_unwrap(fn() { panic })
 }
 

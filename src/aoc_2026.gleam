@@ -3,13 +3,15 @@ import days/d2
 import days/d3
 import days/d4
 import days/d5
+import days/d6
+import days/d7
 import gleam/int
 import gleam/io
 import utils
 
 pub fn main() -> Nil {
   io.println("Hello from aoc_2026!")
-  day5()
+  day7()
 }
 
 pub fn day1() -> Nil {
@@ -40,4 +42,16 @@ pub fn day5() -> Nil {
   let input = utils.read_day(5)
   io.println("Day 5 Part 1 : " <> { d5.part1(input) |> int.to_string })
   io.println("Day 5 Part 2 : " <> { d5.part2(input) |> int.to_string })
+}
+
+pub fn day6() -> Nil {
+  let input = utils.read_day(6)
+  io.println("Day 6 Part 1 : " <> { d6.part1(input) |> int.to_string })
+  io.println("Day 6 Part 2 : " <> { d6.part2(input) |> int.to_string })
+}
+
+pub fn day7() -> Nil {
+  let input = utils.read_day(7)
+  io.println("Day 7 Part 1 : " <> { d7.part1(input) })
+  io.println("Day 7 Part 2 : " <> { d7.part2(input) })
 }
