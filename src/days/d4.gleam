@@ -1,8 +1,6 @@
-import gleam/function
 import gleam/int
 import gleam/list
-import gleam/option.{type Option, None, Some, all}
-import gleam/result
+import gleam/option.{type Option, None, Some}
 import gleam/string
 
 type Instruction {
@@ -23,14 +21,6 @@ fn and_instr(a: Instruction, b: Instruction) -> Option(Instruction) {
     _, Any -> Some(a)
     Instruction(x), Instruction(y) if x == y -> Some(a)
     _, _ -> None
-  }
-}
-
-fn eq_instr(a: Instruction, b: Instruction) -> Bool {
-  case a, b {
-    Any, _ -> True
-    _, Any -> True
-    Instruction(x), Instruction(y) -> x == y
   }
 }
 

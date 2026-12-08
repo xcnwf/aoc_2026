@@ -130,7 +130,7 @@ fn bfs(acc: #(List(a), Set(a)), get_new: fn(a) -> List(Option(a))) -> Set(a) {
 
 fn apply_max(state: Int, command: Command, max: Int) -> Option(Int) {
   let res = apply_command(state, command)
-  case res > 9999 {
+  case res > max {
     True -> None
     False -> Some(res)
   }

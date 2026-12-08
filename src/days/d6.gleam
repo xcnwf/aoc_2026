@@ -1,9 +1,8 @@
 import gleam/dict.{type Dict}
 import gleam/int
-import gleam/io
 import gleam/list
-import gleam/option.{type Option, None, Some}
-import gleam/pair.{map_first, map_second}
+import gleam/option
+import gleam/pair
 import gleam/result
 import gleam/set.{type Set}
 import gleam/string
@@ -52,8 +51,7 @@ fn parse_line(state: State, input: String) -> State {
 
   let state =
     others |> list.fold(state, fn(acc, el) { add_link(acc, main, el) })
-  let state =
-    others |> list.fold(state, fn(acc, el) { add_link(acc, el, main) })
+  others |> list.fold(state, fn(acc, el) { add_link(acc, el, main) })
 }
 
 fn parse_input(input: String) -> State {
@@ -81,21 +79,6 @@ fn get_inner_square(state: State) -> State {
   })
 }
 
-fn print_state(state: State) -> State {
-  state
-  |> dict.each(fn(k, v) {
-    let _ = io.print(int.to_string(k) <> ": ")
-    v.neighbors
-    |> set.to_list
-    |> list.map(int.to_string)
-    |> string.join(", ")
-    |> io.print
-    io.println("")
-  })
-  io.println("")
-  state
-}
-
 fn get_innermost_square(state: State) -> State {
   case dict.size(state) {
     0 -> state
@@ -113,6 +96,6 @@ pub fn part1(input: String) -> Int {
   |> result.unwrap(0)
 }
 
-pub fn part2(input: String) -> Int {
+pub fn part2(_input: String, _light_id: Int) -> String {
   todo
 }

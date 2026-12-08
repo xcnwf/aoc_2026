@@ -1,12 +1,8 @@
-import gleam/bool
 import gleam/dict.{type Dict}
 import gleam/int
 import gleam/list
-import gleam/pair
 import gleam/result
 import gleam/string
-
-import simplifile
 
 type Vec2 {
   Vec2(x: Int, y: Int)
@@ -131,101 +127,6 @@ pub fn part2(input: String) -> String {
   let state = parse_input(input)
   let poses = resolve_all(state, dict.new())
   echo dict.size(poses)
-  echo dict.get(poses, "X")
-  //assert state |> dict.drop(poses |> dict.keys) |> dict.is_empty
-
-  let file = "./lulz.svg"
-  let _ =
-    simplifile.write(
-      file,
-      "<svg width=\"10000\" height=\"10000\" viewBox=\"10000 10000 10000 10000\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><g>",
-    )
-  let _ =
-    poses
-    |> dict.values()
-    |> list.map(fn(v) {
-      "<circle cx=\""
-      <> int.to_string(v.x)
-      <> "\" cy=\""
-      <> int.to_string(v.y)
-      <> "\" r=\"5\" fill=\"black\" />"
-    })
-    |> string.join("\n")
-    |> simplifile.append(file, _)
-    |> result.map_error(fn(err) { echo err })
-
-  let _ =
-    state
-    |> dict.take(dict.keys(poses))
-    |> dict.values
-    |> list.filter_map(fn(n) {
-      case n.position {
-        Between(a, b) ->
-          Ok(#(
-            dict.get(poses, a) |> result.unwrap(Vec2(0, 0)),
-            dict.get(poses, b) |> result.unwrap(Vec2(0, 0)),
-          ))
-        _ -> Error(Nil)
-      }
-    })
-    |> echo
-    |> list.map(fn(v) {
-      "<line x1=\""
-      <> int.to_string(v.0.x)
-      <> "\" y1=\""
-      <> int.to_string(v.0.y)
-      <> "\" x2=\""
-      <> int.to_string(v.1.x)
-      <> "\" y2=\""
-      <> int.to_string(v.1.y)
-      <> "\" stroke-width=\"3\" stroke=\"black\" />"
-    })
-    |> string.join("\n")
-    |> simplifile.append(file, _)
-    |> result.map_error(fn(err) { echo err })
-
-  let _ =
-    state
-    |> dict.take(dict.keys(poses))
-    |> dict.values
-    |> list.filter_map(fn(n) {
-      case n.position {
-        Rel(other, _delta) ->
-          Ok(#(
-            dict.get(poses, other) |> result.unwrap(Vec2(0, 0)),
-            dict.get(poses, n.id) |> result.unwrap(Vec2(0, 0)),
-          ))
-        _ -> Error(Nil)
-      }
-    })
-    |> echo
-    |> list.map(fn(v) {
-      "<line x1=\""
-      <> int.to_string(v.0.x)
-      <> "\" y1=\""
-      <> int.to_string(v.0.y)
-      <> "\" x2=\""
-      <> int.to_string(v.1.x)
-      <> "\" y2=\""
-      <> int.to_string(v.1.y)
-      <> "\" stroke-width=\"3\" stroke=\"red\" />"
-    })
-    |> string.join("\n")
-    |> simplifile.append(file, _)
-    |> result.map_error(fn(err) { echo err })
-  let _ = simplifile.append(file, "</g></svg>")
-
-  poses
-  |> dict.values()
-  |> list.map(fn(v) { v.x })
-  |> list.sort(int.compare)
-  |> fn(l) { #(list.first(l), list.last(l)) }
-  |> echo
-  poses
-  |> dict.values()
-  |> list.map(fn(v) { v.y })
-  |> list.sort(int.compare)
-  |> fn(l) { #(list.first(l), list.last(l)) }
-  |> echo
-  ""
+  let _ = echo dict.get(poses, "X")
+  todo
 }

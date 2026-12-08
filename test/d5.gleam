@@ -1,6 +1,4 @@
 import days/d5
-import gleam/list
-import utils.{assert_examples}
 
 const example = "[9] [*9] [/2] [1->9] [oct] [bksp]"
 

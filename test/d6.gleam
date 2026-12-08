@@ -1,6 +1,4 @@
 import days/d6
-import gleam/list
-import utils.{assert_examples}
 
 const example =
   "7-8
@@ -16,6 +14,5 @@ pub fn day6_part1_test() {
 }
 
 pub fn day6_part2_test() {
-  todo
-  //assert example |> d5.part2 == 35332647
+  assert example |> d6.part2(7) == "12,22"
 }

@@ -1,15 +1,9 @@
-import gleam/dict
 import gleam/float
-import gleam/function
 import gleam/int
 import gleam/list
-import gleam/option
-import gleam/order
 import gleam/pair
 import gleam/result
-import gleam/set
 import gleam/string
-import utils.{bimap}
 
 fn get_int(s: String) -> Int {
   s |> int.parse |> result.unwrap(0)
@@ -39,7 +33,7 @@ fn repint(a: Int, rep: Int, size_a: Int) -> Int {
 }
 
 fn invalid_sized_unchecked(
-  start: Int,
+  _start: Int,
   end: Int,
   size: Int,
   rep: Int,

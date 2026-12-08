@@ -1,7 +1,5 @@
-import gleam/dict
 import gleam/int
 import gleam/list
-import gleam/option
 import gleam/result
 import gleam/set
 import gleam/string
@@ -59,12 +57,4 @@ pub fn part2(input: String) -> Int {
     |> list.first
     |> result.unwrap(6)
   6 * { list.length(data) + 0 } - { 6 - min_val }
-  // + {
-  //   data
-  //   |> set.from_list
-  //   |> set.map(map_color)
-  //   |> set.map(int.subtract(_, 6))
-  //   |> echo
-  //   |> set.fold(0, int.add)
-  // }
 }

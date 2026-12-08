@@ -1,5 +1,4 @@
 import gleam/dict
-import gleam/function
 import gleam/int
 import gleam/list
 import gleam/option
@@ -70,7 +69,7 @@ pub fn part1(input: String) -> Int {
       })
     })
 
-  dict.fold(grid_lines, 0, fn(acc, key, row) {
+  dict.fold(grid_lines, 0, fn(acc, _key, row) {
     let pairs = list.combination_pairs(row)
     list.fold(pairs, acc, fn(acc, pair) {
       case square_in(trees, pair.0, pair.1) {

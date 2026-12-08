@@ -1,6 +1,5 @@
 import days/d2_2025 as d2
 import gleam/list
-import utils.{assert_list}
 
 const examples = [
   #("11-22", [11, 22]),

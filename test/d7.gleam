@@ -1,6 +1,4 @@
 import days/d7
-import gleam/list
-import utils.{assert_examples}
 
 const example =
   "A is at 10606,13707
