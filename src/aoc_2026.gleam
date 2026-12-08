@@ -1,5 +1,6 @@
 import days/d1
 import days/d2
+import days/d2_2025
 import days/d3
 import days/d4
 import days/d5
@@ -12,7 +13,7 @@ import utils
 
 pub fn main() -> Nil {
   io.println("Hello from aoc_2026!")
-  day8()
+  day2_2025()
 }
 
 pub fn day1() -> Nil {
@@ -25,6 +26,12 @@ pub fn day2() -> Nil {
   let input = utils.read_day(2)
   io.println("Day 2 Part 1 : " <> { d2.part1(input) |> int.to_string })
   io.println("Day 2 Part 2 : " <> { d2.part2(input) |> int.to_string })
+}
+
+pub fn day2_2025() -> Nil {
+  let input = utils.read_day(20_252)
+  io.println("Day 2 Part 1 : " <> { d2_2025.part1(input) |> int.to_string })
+  io.println("Day 2 Part 2 : " <> { d2_2025.part2(input) |> int.to_string })
 }
 
 pub fn day3() -> Nil {

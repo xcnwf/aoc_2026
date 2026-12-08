@@ -1,9 +1,9 @@
-import d8
+import d2_2025
 import gleeunit
 
 pub fn main() -> Nil {
-  d8.day8_part1_test()
-  d8.day8_part2_test()
+  d2_2025.day2_2025_part1_test()
+  d2_2025.day2_2025_part2_test()
   //test_all()
 }
 

@@ -1,3 +1,4 @@
+import gleam/bool
 import gleam/float
 import gleam/int
 import gleam/list
@@ -21,30 +22,41 @@ fn parse_input(input: String) -> List(#(Int, Int)) {
 }
 
 fn pow_10(x: Int) -> Int {
-  x |> int.power(10.0) |> result.map(float.round) |> result.unwrap(0)
+  x
+  |> int.to_float
+  |> int.power(10, _)
+  |> result.map(float.round)
+  |> result.unwrap(0)
 }
 
-fn repint(a: Int, rep: Int, size_a: Int) -> Int {
+fn rep_int(acc: Int, a: Int, rep: Int, size_a: Int) -> Int {
   case rep {
-    0 -> a
-    _ if a < 0 -> 0
-    _ -> repint(a * pow_10(size_a) + a, rep - 1, size_a)
+    0 -> acc
+    _ if acc < 0 -> 0
+    _ -> rep_int(acc * pow_10(size_a) + a, a, rep - 1, size_a)
   }
 }
 
 fn invalid_sized_unchecked(
-  _start: Int,
+  start: Int,
   end: Int,
   size: Int,
-  rep: Int,
+  nb_chunks: Int,
 ) -> List(Int) {
   // let start = start |> int.clamp(pow_10(size), pow_10(size + 1) - 1)
   // let end = end |> int.clamp(pow_10(size), pow_10(size + 1) - 1)
-  let pow_fac = int.divide(size, rep) |> result.unwrap(0)
-  let start = pow_10(pow_fac)
-  let end = int.divide(end, pow_10(pow_fac)) |> result.unwrap(0)
+  let chunk_size = size / nb_chunks
+  let chunk_start =
+    start / pow_10({ nb_chunks - 1 } * chunk_size)
+    |> int.max(pow_10(chunk_size - 1))
+  let chunk_end =
+    end / pow_10({ nb_chunks - 1 } * chunk_size) + 1
+    |> int.min(pow_10(chunk_size) - 1)
 
-  int.range(start, end + 1, [], fn(acc, x) { [repint(x, rep, pow_fac), ..acc] })
+  int.range(chunk_start, chunk_end + 1, [], fn(acc, x) {
+    [rep_int(0, x, nb_chunks, chunk_size), ..acc]
+  })
+  |> list.filter(fn(x) { { x >= start } |> bool.and(x <= end) })
 }
 
 fn invalid_sized(start: Int, end: Int, size: Int, rep: Int) -> List(Int) {
@@ -58,21 +70,53 @@ fn invalid_sized(start: Int, end: Int, size: Int, rep: Int) -> List(Int) {
   }
 }
 
-pub fn part1_invalid(input: String) -> List(Int) {
-  let p = parse_input(input) |> list.first |> result.unwrap(#(0, 0))
-  let start = string.length(int.to_string(p.0))
-  let end = string.length(int.to_string(p.1))
-
+fn part1_range(range: #(Int, Int)) -> List(Int) {
+  let start = string.length(int.to_string(range.0))
+  let end = string.length(int.to_string(range.1))
   int.range(start, end + 1, [], fn(acc, size) {
-    [invalid_sized(p.0, p.1, size, 2), ..acc]
+    [invalid_sized(range.0, range.1, size, 2), ..acc]
   })
   |> list.flatten
+  |> list.sort(int.compare)
+  |> list.unique
+}
+
+pub fn part1_single(input: String) -> List(Int) {
+  let p = parse_input(input) |> list.first |> result.unwrap(#(0, 0))
+
+  p |> part1_range
 }
 
 pub fn part1(input: String) -> Int {
-  todo
+  parse_input(input)
+  |> list.map(part1_range)
+  |> list.flatten
+  |> int.sum
+}
+
+fn part2_range(range: #(Int, Int)) -> List(Int) {
+  let start = string.length(int.to_string(range.0))
+  let end = string.length(int.to_string(range.1))
+  int.range(start, end + 1, [], fn(acc, size) {
+    int.range(2, size + 1, acc, fn(acc, rep) {
+      [invalid_sized(range.0, range.1, size, rep), ..acc]
+    })
+  })
+  |> list.flatten
+  |> list.sort(int.compare)
+  |> list.unique
+}
+
+pub fn part2_single(input: String) -> List(Int) {
+  assert rep_int(0, 8, 3, 1) == 888
+  let p = parse_input(input) |> list.first |> result.unwrap(#(0, 0))
+
+  p |> part2_range
 }
 
 pub fn part2(input: String) -> Int {
-  todo
+  parse_input(input)
+  |> list.map(part2_range)
+  |> list.flatten
+  |> int.sum
 }
