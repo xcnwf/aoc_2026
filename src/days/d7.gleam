@@ -3,21 +3,10 @@ import gleam/int
 import gleam/list
 import gleam/result
 import gleam/string
+import lib/vec2.{type Vec2}
 
-type Vec2 {
-  Vec2(x: Int, y: Int)
-}
-
-fn to_string(v: Vec2) -> String {
-  [v.x, v.y] |> list.map(int.to_string) |> string.join(",")
-}
-
-fn add(a: Vec2, b: Vec2) -> Vec2 {
-  Vec2(a.x + b.x, a.y + b.y)
-}
-
-fn between(a: Vec2, b: Vec2) -> Vec2 {
-  Vec2({ a.x + b.x } / 2, { a.y + b.y } / 2)
+pub fn between(a: Vec2, b: Vec2) -> Vec2 {
+  vec2.new({ a.x + b.x } / 2, { a.y + b.y } / 2)
 }
 
 type NodePosition {
@@ -39,8 +28,8 @@ type Poses =
 fn parse_pos(input: String) -> Vec2 {
   let assert Ok(#(a, b)) = input |> string.split_once(",")
   case int.parse(a), int.parse(b) {
-    Ok(x), Ok(y) -> Vec2(x, y)
-    _, _ -> Vec2(0, 0)
+    Ok(x), Ok(y) -> vec2.new(x, y)
+    _, _ -> vec2.null()
   }
 }
 
@@ -83,7 +72,11 @@ fn resolve_rec(what: List(String), state: State, poses: Poses) -> Poses {
                 Ok(pos) ->
                   resolve_rec(
                     what,
-                    dict.insert(state, hd, SymNode(hd, Exact(add(pos, delta)))),
+                    dict.insert(
+                      state,
+                      hd,
+                      SymNode(hd, Exact(vec2.add(pos, delta))),
+                    ),
                     poses,
                   )
                 _ -> {
@@ -111,8 +104,8 @@ fn resolve_rec(what: List(String), state: State, poses: Poses) -> Poses {
 pub fn part1(input: String) -> String {
   resolve_rec(["SHOVEL"], parse_input(input), dict.new())
   |> dict.get("SHOVEL")
-  |> result.unwrap(Vec2(0, 0))
-  |> to_string
+  |> result.unwrap(vec2.null())
+  |> vec2.to_string
 }
 
 fn resolve_all(state: State, poses: Poses) -> Poses {
